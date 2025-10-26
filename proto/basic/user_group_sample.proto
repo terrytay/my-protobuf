@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+option go_package = "github.com/terrytay/my-protobuf/protogen/basic";
+
+import "proto/basic/user_sample.proto";
+
+enum Role {
+    ROLE_UNSPECIFIED = 0;
+    ROLE_ADMIN = 1;
+    ROLE_USER = 2;
+}
+
+message UserGroup {
+    uint32 group_id = 1 [json_name = "group_id"];
+    string group_name = 2 [json_name = "group_name"];
+    string description = 3;
+
+    repeated Role roles = 4;
+    repeated User users = 5;
+}

@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+option go_package = "github.com/terrytay/my-protobuf/protogen/basic";
+
+enum Gender {
+    GENDER_UNKNOWN = 0;
+    GENDER_MALE = 1;
+    GENDER_FEMALE = 2;
+    GENDER_OTHER = 3;
+}
+
+message User {
+    uint32 id = 1;
+    string username = 2;
+    bool is_active = 3 [json_name = "is_active"];
+    bytes password = 4;
+    Gender gender = 5;
+    repeated string emails = 6;
+}
