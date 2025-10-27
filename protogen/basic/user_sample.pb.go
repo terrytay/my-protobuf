@@ -81,6 +81,7 @@ type User struct {
 	Password      []byte                 `protobuf:"bytes,4,opt,name=password,proto3" json:"password,omitempty"`
 	Gender        Gender                 `protobuf:"varint,5,opt,name=gender,proto3,enum=Gender" json:"gender,omitempty"`
 	Emails        []string               `protobuf:"bytes,6,rep,name=emails,proto3" json:"emails,omitempty"`
+	Address       *Address               `protobuf:"bytes,7,opt,name=address,proto3" json:"address,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -157,18 +158,157 @@ func (x *User) GetEmails() []string {
 	return nil
 }
 
+func (x *User) GetAddress() *Address {
+	if x != nil {
+		return x.Address
+	}
+	return nil
+}
+
+type Address struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Street        string                 `protobuf:"bytes,1,opt,name=street,proto3" json:"street,omitempty"`
+	City          string                 `protobuf:"bytes,2,opt,name=city,proto3" json:"city,omitempty"`
+	Country       string                 `protobuf:"bytes,3,opt,name=country,proto3" json:"country,omitempty"`
+	Coordinate    *Address_Coordinate    `protobuf:"bytes,4,opt,name=coordinate,proto3" json:"coordinate,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Address) Reset() {
+	*x = Address{}
+	mi := &file_proto_basic_user_sample_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Address) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Address) ProtoMessage() {}
+
+func (x *Address) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_basic_user_sample_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Address.ProtoReflect.Descriptor instead.
+func (*Address) Descriptor() ([]byte, []int) {
+	return file_proto_basic_user_sample_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *Address) GetStreet() string {
+	if x != nil {
+		return x.Street
+	}
+	return ""
+}
+
+func (x *Address) GetCity() string {
+	if x != nil {
+		return x.City
+	}
+	return ""
+}
+
+func (x *Address) GetCountry() string {
+	if x != nil {
+		return x.Country
+	}
+	return ""
+}
+
+func (x *Address) GetCoordinate() *Address_Coordinate {
+	if x != nil {
+		return x.Coordinate
+	}
+	return nil
+}
+
+type Address_Coordinate struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Latitude      float64                `protobuf:"fixed64,1,opt,name=latitude,proto3" json:"latitude,omitempty"`
+	Longitude     float64                `protobuf:"fixed64,2,opt,name=longitude,proto3" json:"longitude,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Address_Coordinate) Reset() {
+	*x = Address_Coordinate{}
+	mi := &file_proto_basic_user_sample_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Address_Coordinate) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Address_Coordinate) ProtoMessage() {}
+
+func (x *Address_Coordinate) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_basic_user_sample_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Address_Coordinate.ProtoReflect.Descriptor instead.
+func (*Address_Coordinate) Descriptor() ([]byte, []int) {
+	return file_proto_basic_user_sample_proto_rawDescGZIP(), []int{1, 0}
+}
+
+func (x *Address_Coordinate) GetLatitude() float64 {
+	if x != nil {
+		return x.Latitude
+	}
+	return 0
+}
+
+func (x *Address_Coordinate) GetLongitude() float64 {
+	if x != nil {
+		return x.Longitude
+	}
+	return 0
+}
+
 var File_proto_basic_user_sample_proto protoreflect.FileDescriptor
 
 const file_proto_basic_user_sample_proto_rawDesc = "" +
 	"\n" +
-	"\x1dproto/basic/user_sample.proto\"\xa5\x01\n" +
+	"\x1dproto/basic/user_sample.proto\"\xc9\x01\n" +
 	"\x04User\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\rR\x02id\x12\x1a\n" +
 	"\busername\x18\x02 \x01(\tR\busername\x12\x1c\n" +
 	"\tis_active\x18\x03 \x01(\bR\tis_active\x12\x1a\n" +
 	"\bpassword\x18\x04 \x01(\fR\bpassword\x12\x1f\n" +
 	"\x06gender\x18\x05 \x01(\x0e2\a.GenderR\x06gender\x12\x16\n" +
-	"\x06emails\x18\x06 \x03(\tR\x06emails*R\n" +
+	"\x06emails\x18\x06 \x03(\tR\x06emails\x12\"\n" +
+	"\aaddress\x18\a \x01(\v2\b.AddressR\aaddress\"\xcc\x01\n" +
+	"\aAddress\x12\x16\n" +
+	"\x06street\x18\x01 \x01(\tR\x06street\x12\x12\n" +
+	"\x04city\x18\x02 \x01(\tR\x04city\x12\x18\n" +
+	"\acountry\x18\x03 \x01(\tR\acountry\x123\n" +
+	"\n" +
+	"coordinate\x18\x04 \x01(\v2\x13.Address.CoordinateR\n" +
+	"coordinate\x1aF\n" +
+	"\n" +
+	"Coordinate\x12\x1a\n" +
+	"\blatitude\x18\x01 \x01(\x01R\blatitude\x12\x1c\n" +
+	"\tlongitude\x18\x02 \x01(\x01R\tlongitude*R\n" +
 	"\x06Gender\x12\x12\n" +
 	"\x0eGENDER_UNKNOWN\x10\x00\x12\x0f\n" +
 	"\vGENDER_MALE\x10\x01\x12\x11\n" +
@@ -188,18 +328,22 @@ func file_proto_basic_user_sample_proto_rawDescGZIP() []byte {
 }
 
 var file_proto_basic_user_sample_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_proto_basic_user_sample_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
+var file_proto_basic_user_sample_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
 var file_proto_basic_user_sample_proto_goTypes = []any{
-	(Gender)(0),  // 0: Gender
-	(*User)(nil), // 1: User
+	(Gender)(0),                // 0: Gender
+	(*User)(nil),               // 1: User
+	(*Address)(nil),            // 2: Address
+	(*Address_Coordinate)(nil), // 3: Address.Coordinate
 }
 var file_proto_basic_user_sample_proto_depIdxs = []int32{
 	0, // 0: User.gender:type_name -> Gender
-	1, // [1:1] is the sub-list for method output_type
-	1, // [1:1] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	2, // 1: User.address:type_name -> Address
+	3, // 2: Address.coordinate:type_name -> Address.Coordinate
+	3, // [3:3] is the sub-list for method output_type
+	3, // [3:3] is the sub-list for method input_type
+	3, // [3:3] is the sub-list for extension type_name
+	3, // [3:3] is the sub-list for extension extendee
+	0, // [0:3] is the sub-list for field type_name
 }
 
 func init() { file_proto_basic_user_sample_proto_init() }
@@ -213,7 +357,7 @@ func file_proto_basic_user_sample_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_basic_user_sample_proto_rawDesc), len(file_proto_basic_user_sample_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   1,
+			NumMessages:   3,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
