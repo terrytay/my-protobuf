@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+option go_package = "github.com/terrytay/my-protobuf/protogen/job";
+
+package job.application;
+
+message Application {
+    uint32 application_id = 1 [json_name="application_id"];
+    string applicant_full_name = 2 [json_name="applicant_full_name"];
+    string applicant_email = 3 [json_name="applicant_email"];
+    string applicant_phone = 4 [json_name="applicant_phone"];
+}

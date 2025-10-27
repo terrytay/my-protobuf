@@ -16,7 +16,10 @@ endif
 protoc:
 	protoc --go_out=. --go_opt=module=$(GO_MODULE) \
 		--go-grpc_out=. --go-grpc_opt=module=$(GO_MODULE) \
-		proto/basic/*.proto
+		proto/basic/*.proto \
+		proto/job/*.proto \
+		proto/jobsearch/*.proto \
+		proto/software/*.proto
 
 .PHONY: protoc
 

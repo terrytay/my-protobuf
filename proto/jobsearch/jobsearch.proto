@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+option go_package = "github.com/terrytay/my-protobuf/protogen/jobsearch";
+
+import "proto/job/application.proto";
+import "proto/software/application.proto";
+
+message JobCandidate {
+    uint32 job_candidate_id = 1 [json_name = "job_candidate_id"];
+    job.application.Application application = 2 [json_name = "application"];
+}
+
+message JobSoftware {
+    uint32 job_software_id = 1 [json_name = "job_software_id"];
+    software.application.Application application = 2 [json_name = "application"];
+}

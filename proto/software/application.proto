@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+option go_package = "github.com/terrytay/my-protobuf/protogen/software";
+
+package software.application;
+
+message Application {
+    string version = 1;
+    string name = 2;
+    repeated string platforms = 3;
+}

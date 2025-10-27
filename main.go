@@ -5,7 +5,7 @@ import (
 	"log"
 	"time"
 
-	"github.com/terrytay/my-protobuf/basic"
+	"github.com/terrytay/my-protobuf/jobsearch"
 )
 
 type logwriter struct{}
@@ -19,6 +19,8 @@ func main() {
 	log.SetFlags(0)
 	log.SetOutput(logwriter{})
 
-	basic.User()
+	// basic.User()
 	// basic.UserGroup()
+	jobsearch.JobSearchSoftware()
+	jobsearch.JobSearchCandidate()
 }
